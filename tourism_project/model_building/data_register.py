@@ -1,7 +1,8 @@
 import pandas as pd
 
-RAW_PATH = "/content/drive/My Drive/Machine Learning Course 2026/Module 9 - ML Pipeline/tourism.csv"
-# Load the raw dataset
+# Read from the repository's local path instead of Google Drive to support GitHub Actions
+RAW_PATH = "tourism_project/data/tourism.csv"
+# Load the dataset
 df = pd.read_csv(RAW_PATH)
 
 expected_columns = [
@@ -19,5 +20,3 @@ if missing:
 print("Dataset registered successfully.")
 print(f"Rows: {df.shape[0]}, Columns: {df.shape[1]}")
 print("Columns:", list(df.columns))
-print("Failure distribution:")
-print(df["Failure"].value_counts())
