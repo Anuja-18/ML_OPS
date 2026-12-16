@@ -63,7 +63,7 @@ input_data = pd.DataFrame([{
 if st.button("Predict Wellness Package Purchase"):
     prediction = model.predict(input_data)[0]
     result = "Will Purchase Wellness Package" if prediction == 1 else "Will Not Purchase Wellness Package"
-    
+
     st.subheader("Prediction Result:")
     if prediction == 1:
         st.success(f"🎯 Prediction: **{result}**")
