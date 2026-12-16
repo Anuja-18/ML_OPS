@@ -4,28 +4,6 @@ from sklearn.model_selection import train_test_split
 # Load dataset from the project's local directory path
 df = pd.read_csv("tourism_project/data/tourism.csv")
 
-# Drop Unnamed index column if present
-if 'Unnamed: 0' in df.columns:
-    df.drop(columns=['Unnamed: 0'], inplace=True)
-
-# Let's check the unique values in Gender column
-print("Before correction:", df['Gender'].unique())
-
-# Standardize the 'Gender' category spelling (e.g. mapping 'Fe Male' to 'Female')
-df['Gender'] = df['Gender'].replace('Fe Male', 'Female')
-
-# Verify the correction
-print("After correction:", df['Gender'].unique())
-
-# Inspect unique values in the MaritalStatus column
-print("Before correction:", df['MaritalStatus'].unique())
-
-# Standardize 'Unmarried' to 'Single' in MaritalStatus column
-df['MaritalStatus'] = df['MaritalStatus'].replace('Unmarried', 'Single')
-
-# Verify the updated category distribution
-print("After correction unique values:", df['MaritalStatus'].unique())
-
 # Drop non-predictive columns (CustomerID) and the target variable (ProdTaken) to define features X
 X = df.drop(columns=['CustomerID', 'ProdTaken'], errors='ignore')
 y = df['ProdTaken']
