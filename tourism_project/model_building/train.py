@@ -94,7 +94,7 @@ with mlflow.start_run():
     })
 
     # Save the best model
-    model_path = "tourism_project/deployment/best_machine_failure_model_v1.joblib"
+    model_path = "tourism_project/deployment/tourism_model.joblib"
     joblib.dump(best_model, model_path)
     mlflow.log_artifact(model_path, artifact_path="model")
     print(f"Model saved to {model_path}")
